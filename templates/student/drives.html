@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Placement Drives - Placement Portal{% endblock %}
+{% block content %}
+<h2>Available Placement Drives</h2>
+
+{% if drives %}
+<table class="table table-bordered table-hover mt-3">
+    <thead class="thead-custom">
+        <tr>
+            <th>Company Name</th>
+            <th>Job Title</th>
+            <th>Eligibility Criteria</th>
+            <th>Application Deadline</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for drive in drives %}
+        <tr>
+            <td>{{ drive.company.company_name }}</td>
+            <td>{{ drive.job_title }}</td>
+            <td>{{ drive.eligibility_criteria }}</td>
+            <td>{{ drive.application_deadline.strftime('%Y-%m-%d') }}</td>
+            <td>
+                {% if drive.id in applied_drive_ids %}
+                    <span class="badge bg-secondary">Applied</span>
+                {% else %}
+                    <a href="{{ url_for('apply_drive', drive_id=drive.id) }}" class="btn btn-success btn-sm">Apply</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted mt-3">No approved placement drives available at the moment.</p>
+{% endif %}
+
+<a href="{{ url_for('student_dashboard') }}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+{% endblock %}

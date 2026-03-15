@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}All Applications - Placement Portal{% endblock %}
+{% block content %}
+<h2>All Applications</h2>
+
+{% if applications %}
+<table class="table table-bordered table-hover mt-3">
+    <thead class="thead-custom">
+        <tr>
+            <th>Student Name</th>
+            <th>Company Name</th>
+            <th>Job Title</th>
+            <th>Application Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for app in applications %}
+        <tr>
+            <td>{{ app.student.full_name }}</td>
+            <td>{{ app.drive.company.company_name }}</td>
+            <td>{{ app.drive.job_title }}</td>
+            <td>
+                {% if app.status == "Applied" %}
+                    <span class="badge bg-secondary">Applied</span>
+                {% elif app.status == "Shortlisted" %}
+                    <span class="badge bg-info">Shortlisted</span>
+                {% elif app.status == "Selected" %}
+                    <span class="badge bg-success">Selected</span>
+                {% elif app.status == "Rejected" %}
+                    <span class="badge bg-danger">Rejected</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted mt-3">No applications submitted yet.</p>
+{% endif %}
+
+<a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+{% endblock %}

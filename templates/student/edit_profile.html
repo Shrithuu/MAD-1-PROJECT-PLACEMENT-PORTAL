@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Edit Profile - Placement Portal{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2 class="mb-4">Edit Profile</h2>
+        <form method="POST" action="{{ url_for('student_edit_profile') }}" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="full_name" class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="full_name" name="full_name" value="{{ profile.full_name }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="department" class="form-label">Department</label>
+                <input type="text" class="form-control" id="department" name="department" value="{{ profile.department }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="contact_info" class="form-label">Contact Information</label>
+                <input type="text" class="form-control" id="contact_info" name="contact_info" value="{{ profile.contact_info }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="resume" class="form-label">Resume <small class="text-muted">(pdf/doc/docx)</small></label>
+                <input type="file" class="form-control" id="resume" name="resume" accept=".pdf,.doc,.docx">
+                {% if profile.resume_filename %}
+                    <div class="form-text">Current: {{ profile.resume_filename }} — upload a new file to replace it.</div>
+                {% else %}
+                    <div class="form-text">Optional. Upload your resume.</div>
+                {% endif %}
+            </div>
+            <button type="submit" class="btn btn-main">Update Profile</button>
+            <a href="{{ url_for('student_profile') }}" class="btn btn-secondary ms-2">Back to Profile</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

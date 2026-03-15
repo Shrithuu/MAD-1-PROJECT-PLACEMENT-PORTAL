@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard - Placement Portal{% endblock %}
+{% block content %}
+<h2>Welcome, {{ current_user.username }}!</h2>
+<p class="text-muted">You are logged in as <strong>Student</strong>.</p>
+
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card text-white stat-card stat-card-1 mb-3">
+            <div class="card-body text-center">
+                <h5 class="card-title">Total Applications</h5>
+                <p class="display-4">{{ stats.total }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white stat-card stat-card-3 mb-3">
+            <div class="card-body text-center">
+                <h5 class="card-title">Shortlisted</h5>
+                <p class="display-4">{{ stats.shortlisted }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white stat-card stat-card-2 mb-3">
+            <div class="card-body text-center">
+                <h5 class="card-title">Selected</h5>
+                <p class="display-4">{{ stats.selected }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white stat-card stat-card-4 mb-3">
+            <div class="card-body text-center">
+                <h5 class="card-title">Rejected</h5>
+                <p class="display-4">{{ stats.rejected }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="{{ url_for('student_drives') }}" class="btn btn-main me-2">View Placement Drives</a>
+    <a href="{{ url_for('student_applications') }}" class="btn btn-main me-2">My Applications</a>
+    <a href="{{ url_for('student_profile') }}" class="btn btn-main">Profile</a>
+</div>
+{% endblock %}

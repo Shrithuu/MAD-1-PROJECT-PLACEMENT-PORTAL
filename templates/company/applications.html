@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Applicants - {{ drive.job_title }} - Placement Portal{% endblock %}
+{% block content %}
+<h2>Applicants for "{{ drive.job_title }}"</h2>
+
+{% if applications %}
+<table class="table table-bordered table-hover mt-3">
+    <thead class="thead-custom">
+        <tr>
+            <th>Student Name</th>
+            <th>Department</th>
+            <th>Contact Info</th>
+            <th>Resume</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for app in applications %}
+        <tr>
+            <td>{{ app.student.full_name }}</td>
+            <td>{{ app.student.department }}</td>
+            <td>{{ app.student.contact_info }}</td>
+            <td>
+                {% if app.student.resume_filename %}
+                    <a href="{{ url_for('static', filename='resumes/' + app.student.resume_filename) }}" target="_blank" class="btn btn-outline-secondary btn-sm">View Resume</a>
+                {% else %}
+                    <span class="text-muted">Not uploaded</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if app.status == "Applied" %}
+                    <span class="badge bg-secondary">Applied</span>
+                {% elif app.status == "Shortlisted" %}
+                    <span class="badge bg-info">Shortlisted</span>
+                {% elif app.status == "Selected" %}
+                    <span class="badge bg-success">Selected</span>
+                {% elif app.status == "Rejected" %}
+                    <span class="badge bg-danger">Rejected</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if app.status not in ["Selected", "Rejected"] %}
+                    <a href="{{ url_for('update_application', application_id=app.id, status='Shortlisted') }}" class="btn btn-info btn-sm">Shortlist</a>
+                    <a href="{{ url_for('update_application', application_id=app.id, status='Selected') }}" class="btn btn-success btn-sm">Select</a>
+                    <a href="{{ url_for('update_application', application_id=app.id, status='Rejected') }}" class="btn btn-danger btn-sm">Reject</a>
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted mt-3">No applications received yet.</p>
+{% endif %}
+
+<a href="{{ url_for('company_dashboard') }}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+{% endblock %}

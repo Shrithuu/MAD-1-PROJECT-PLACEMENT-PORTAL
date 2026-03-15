@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Manage Companies - Placement Portal{% endblock %}
+{% block content %}
+<h2>Manage Companies</h2>
+
+<form method="GET" action="{{ url_for('admin_companies') }}" class="mt-3">
+    <div class="input-group">
+        <input type="text" class="form-control" name="query" value="{{ query }}" placeholder="Search by ID, name, HR contact, or website">
+        <button class="btn btn-main" type="submit">Search</button>
+    </div>
+</form>
+
+{% if companies %}
+<table class="table table-bordered table-hover mt-3">
+    <thead class="thead-custom">
+        <tr>
+            <th>Company Name</th>
+            <th>HR Contact</th>
+            <th>Website</th>
+            <th>Approval Status</th>
+            <th>Account Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for company in companies %}
+        <tr>
+            <td>{{ company.company_name }}</td>
+            <td>{{ company.hr_contact }}</td>
+            <td>{{ company.website or "N/A" }}</td>
+            <td>
+                {% if company.approval_status == "Approved" %}
+                    <span class="badge bg-success">Approved</span>
+                {% elif company.approval_status == "Rejected" %}
+                    <span class="badge bg-danger">Rejected</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">Pending</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if company.user.is_active %}
+                    <span class="badge bg-success">Active</span>
+                {% else %}
+                    <span class="badge bg-danger">Deactivated</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if company.approval_status == "Pending" %}
+                    <a href="{{ url_for('approve_company', company_id=company.id) }}" class="btn btn-success btn-sm">Approve</a>
+                    <a href="{{ url_for('reject_company', company_id=company.id) }}" class="btn btn-danger btn-sm">Reject</a>
+                {% endif %}
+                {% if company.user.is_active %}
+                    <a href="{{ url_for('deactivate_user', user_id=company.user.id) }}" class="btn btn-danger btn-sm">Deactivate</a>
+                {% else %}
+                    <a href="{{ url_for('activate_user', user_id=company.user.id) }}" class="btn btn-success btn-sm">Activate</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted mt-3">No companies registered yet.</p>
+{% endif %}
+
+<a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+{% endblock %}

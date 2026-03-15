@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - Placement Portal{% endblock %}
+{% block content %}
+<h2>Welcome, {{ current_user.username }}!</h2>
+<p class="text-muted">You are logged in as <strong>Admin</strong>.</p>
+
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card text-white stat-card stat-card-1 mb-3">
+            <div class="card-body text-center">
+                <h5 class="card-title">Total Students</h5>
+                <p class="display-4">{{ total_students }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white stat-card stat-card-2 mb-3">
+            <div class="card-body text-center">
+                <h5 class="card-title">Total Companies</h5>
+                <p class="display-4">{{ total_companies }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white stat-card stat-card-3 mb-3">
+            <div class="card-body text-center">
+                <h5 class="card-title">Total Drives</h5>
+                <p class="display-4">{{ total_drives }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white stat-card stat-card-4 mb-3">
+            <div class="card-body text-center">
+                <h5 class="card-title">Total Applications</h5>
+                <p class="display-4">{{ total_applications }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="{{ url_for('admin_companies') }}" class="btn btn-main me-2">Manage Companies</a>
+    <a href="{{ url_for('admin_drives') }}" class="btn btn-main me-2">Manage Placement Drives</a>
+    <a href="{{ url_for('admin_students') }}" class="btn btn-main me-2">View Students</a>
+    <a href="{{ url_for('admin_applications') }}" class="btn btn-main">View Applications</a>
+</div>
+{% endblock %}
